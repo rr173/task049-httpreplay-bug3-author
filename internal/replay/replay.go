@@ -136,11 +136,7 @@ func (r *Recorder) Stats() Stats {
 	defer r.mu.Unlock()
 	entries := 0
 	for _, e := range r.keys {
-		for _, resp := range e.responses {
-			if resp.Status != 0 {
-				entries++
-			}
-		}
+		entries += len(e.responses)
 	}
 	return Stats{
 		Entries:   entries,
